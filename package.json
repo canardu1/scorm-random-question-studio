@@ -1,0 +1,39 @@
+{
+  "name": "scorm-random-question-studio",
+  "version": "1.0.0",
+  "description": "Desktop authoring tool for branded SCORM video courses with randomized quiz checkpoints",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "test": "node test/export.test.js",
+    "pack": "env -u ELECTRON_RUN_AS_NODE electron-packager . \"SCORM Random Question Studio\" --platform=darwin --arch=arm64 --out=dist --overwrite --prune=true",
+    "release:macos": "npm run pack && node scripts/create-release-zip.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.5.0"
+  },
+  "keywords": [
+    "scorm",
+    "scorm-1.2",
+    "scorm-2004",
+    "electron",
+    "video-learning",
+    "quiz",
+    "lms",
+    "e-learning"
+  ],
+  "author": "canardu1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/canardu1/scorm-random-question-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/canardu1/scorm-random-question-studio/issues"
+  },
+  "homepage": "https://github.com/canardu1/scorm-random-question-studio#readme",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

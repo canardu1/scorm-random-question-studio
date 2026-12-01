@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corso SCORM</title>
+  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="player-shell">
+    <header class="course-header">
+      <div class="course-branding">
+        <img id="brandLogo" class="brand-logo hidden" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo del brand">
+        <div class="course-heading-copy">
+          <p class="kicker">CORSO VIDEO INTERATTIVO</p>
+          <h1 id="courseTitle">Corso</h1>
+          <p id="courseDescription" class="course-description"></p>
+        </div>
+      </div>
+      <div class="course-progress-card">
+        <span id="courseProgressLabel">0%</span>
+        <small>completamento corso</small>
+        <div class="course-progress"><div id="courseProgressBar"></div></div>
+      </div>
+    </header>
+
+    <main class="course-layout">
+      <aside class="lesson-sidebar">
+        <div class="sidebar-title">Lezioni</div>
+        <nav id="lessonList" aria-label="Elenco lezioni"></nav>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="lesson-heading">
+          <div>
+            <p class="kicker" id="lessonCounter">LEZIONE</p>
+            <h2 id="lessonTitle">Titolo lezione</h2>
+          </div>
+          <div id="lessonStatus" class="lesson-status">Da completare</div>
+        </div>
+
+        <div class="video-frame" id="videoFrame">
+          <div id="videoContainer" class="video-container"></div>
+          <div class="start-overlay" id="startOverlay">
+            <button id="startOverlayButton" class="big-play" aria-label="Avvia video">▶</button>
+            <span>Avvia la lezione</span>
+          </div>
+        </div>
+
+        <div class="custom-controls" aria-label="Controlli video">
+          <button id="playPauseButton" class="control-button">Play</button>
+          <button id="rewindButton" class="control-button secondary">−10 sec</button>
+          <div class="time-label"><span id="currentTimeLabel">00:00</span> / <span id="durationLabel">00:00</span></div>
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Avanzamento video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="watchedProgress" class="watched-progress"></div>
+            <div id="playheadProgress" class="playhead-progress"></div>
+          </div>
+        </div>
+
+        <div id="infoBanner" class="info-banner">
+          Le domande appariranno in punti casuali. Hai 30 secondi per rispondere: in caso di errore o timeout la lezione ripartirà da zero.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="questionModal" class="question-modal hidden" role="dialog" aria-modal="true" aria-labelledby="questionText">
+    <div class="question-box">
+      <div class="question-topline">
+        <span id="checkpointLabel">Checkpoint</span>
+        <div class="timer-wrap">
+          <svg viewBox="0 0 64 64" class="timer-ring" aria-hidden="true">
+            <circle class="timer-ring-bg" cx="32" cy="32" r="27"></circle>
+            <circle id="timerRing" class="timer-ring-value" cx="32" cy="32" r="27"></circle>
+          </svg>
+          <span id="timerLabel">30</span>
+        </div>
+      </div>
+      <h2 id="questionText"></h2>
+      <div id="answersList" class="answers-list"></div>
+      <div id="questionFeedback" class="question-feedback"></div>
+      <div class="question-actions">
+        <button id="submitAnswerButton" class="submit-answer" disabled>Conferma risposta</button>
+        <button id="continueButton" class="submit-answer hidden">Continua il video</button>
+        <button id="restartButton" class="restart-lesson hidden">Ricomincia la lezione</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="course-data.js"></script>
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

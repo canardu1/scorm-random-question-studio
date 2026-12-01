@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: file:; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCORM Random Question Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">SCORM // VIDEO CONTROL</p>
+        <h1>Random Question Studio</h1>
+        <p class="hero-copy">Costruisci corsi video MP4 o Vimeo con checkpoint casuali, timer da 30 secondi e ripartenza automatica della lezione in caso di errore.</p>
+      </div>
+      <div class="hero-actions" aria-label="Azioni progetto">
+        <button class="ghost" id="openProjectBtn">Apri</button>
+        <button class="ghost" id="saveProjectBtn">Salva progetto</button>
+        <button class="primary" id="export12Btn">Export SCORM 1.2</button>
+        <button class="primary alt" id="export2004Btn">Export SCORM 2004</button>
+      </div>
+    </header>
+
+
+    <section class="designer-panel" aria-labelledby="designerTitle">
+      <div class="designer-intro">
+        <h2 id="designerTitle">Design player</h2>
+        <p>Personalizza il player come in Storyline: preset, colori, font, layout e logo vengono incorporati nel pacchetto SCORM.</p>
+      </div>
+
+      <div class="designer-controls">
+        <label class="field compact">
+          <span>Preset stile</span>
+          <select id="themePreset"></select>
+        </label>
+        <label class="field compact">
+          <span>Font player</span>
+          <select id="fontSelect"></select>
+        </label>
+        <label class="field compact">
+          <span>Layout</span>
+          <select id="layoutSelect">
+            <option value="sidebar-left">Sidebar a sinistra</option>
+            <option value="sidebar-right">Sidebar a destra</option>
+          </select>
+        </label>
+        <label class="field compact">
+          <span>Angoli</span>
+          <select id="radiusSelect"></select>
+        </label>
+
+        <div class="color-grid" aria-label="Colori player">
+          <label><span>Primario</span><input id="colorPrimary" type="color"></label>
+          <label><span>Accento</span><input id="colorAccent" type="color"></label>
+          <label><span>Sfondo</span><input id="colorBackground" type="color"></label>
+          <label><span>Pannelli</span><input id="colorSurface" type="color"></label>
+          <label><span>Testo</span><input id="colorText" type="color"></label>
+        </div>
+
+        <div class="logo-editor">
+          <button class="ghost" id="selectLogoBtn" type="button">Carica logo</button>
+          <div id="logoFileLabel" class="file-name">Nessun logo</div>
+          <button class="icon-btn danger hidden" id="removeLogoBtn" type="button" title="Rimuovi logo">×</button>
+        </div>
+      </div>
+
+      <div class="player-preview" id="playerPreview" aria-label="Anteprima del player">
+        <div class="preview-topbar">
+          <div class="preview-brand">
+            <img id="previewLogo" class="hidden" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Anteprima logo">
+            <span id="previewBrandMark">BRAND</span>
+          </div>
+          <div class="preview-progress"><span></span></div>
+        </div>
+        <div class="preview-main">
+          <div class="preview-sidebar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-stage">
+            <div class="preview-video">▶</div>
+            <div class="preview-controls"><i></i><i></i><b></b></div>
+            <div class="preview-question">?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="control-panel">
+        <section class="panel-block course-identity">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Corso</h2>
+          </div>
+          <label class="field">
+            <span>Titolo corso</span>
+            <input id="courseTitle" type="text" placeholder="Es. Sicurezza sul lavoro" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Descrizione</span>
+            <textarea id="courseDescription" rows="4" placeholder="Descrizione mostrata nel player SCORM"></textarea>
+          </label>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>Randomizzazione</h2>
+          </div>
+          <div class="split-fields">
+            <label class="field">
+              <span>Max distanza domande (min, massimo 15)</span>
+              <input id="maxGapMinutes" type="number" min="6" max="15" step="1">
+            </label>
+            <label class="field">
+              <span>Min distanza domande (min, minimo 5)</span>
+              <input id="minGapMinutes" type="number" min="5" step="1">
+            </label>
+          </div>
+          <div class="rule-card">
+            <strong>Regole player</strong>
+            <ul>
+              <li>Timer risposta: <b>30 secondi</b></li>
+              <li>Errore o timeout: solo la lezione corrente riparte</li>
+              <li>Avanzamento veloce bloccato durante la visione</li>
+              <li>Domande casuali specifiche per ogni lezione</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel-block status-block">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <h2>Verifica</h2>
+          </div>
+          <div class="stats-grid">
+            <div><span id="lessonCount">0</span><small>lezioni</small></div>
+            <div><span id="questionCount">0</span><small>domande</small></div>
+          </div>
+          <div id="validationPanel" class="validation-panel"></div>
+        </section>
+      </aside>
+
+      <section class="lessons-area">
+        <div class="lessons-toolbar">
+          <div>
+            <p class="eyebrow">CURRICULUM</p>
+            <h2>Lezioni video</h2>
+          </div>
+          <button class="add-lesson" id="addLessonBtn">+ Nuova lezione</button>
+        </div>
+        <div id="lessonsList" class="lessons-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../src/theme-presets.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
