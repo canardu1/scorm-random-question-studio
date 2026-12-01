@@ -81,13 +81,6 @@ Download the latest macOS build from the [GitHub Releases](https://github.com/ca
 - macOS on Apple Silicon for the provided build configuration
 - Node.js 22 or newer recommended
 - npm
-- FFmpeg for running the automated export test
-
-On macOS with Homebrew:
-
-```bash
-brew install ffmpeg
-```
 
 ### Install dependencies
 
@@ -109,7 +102,7 @@ The start script explicitly unsets `ELECTRON_RUN_AS_NODE` because that variable 
 npm test
 ```
 
-The test suite generates a temporary MP4 with FFmpeg, exports both SCORM versions, verifies the manifests, validates embedded course data, checks branding assets, and regression-tests zip overwrite behavior.
+The test suite uses the bundled MP4 fixture, exports both SCORM versions, verifies the manifests, validates embedded course data, checks branding assets, and regression-tests zip overwrite behavior.
 
 ### Build the macOS app
 

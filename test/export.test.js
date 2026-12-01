@@ -16,11 +16,7 @@ function unzipList(zipPath) {
 async function main() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'scorm-studio-test-'));
   try {
-    const videoPath = path.join(temp, 'sample.mp4');
-    execFileSync('ffmpeg', [
-      '-y', '-f', 'lavfi', '-i', 'color=c=black:s=320x180:d=2',
-      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', videoPath
-    ], { stdio: 'ignore' });
+    const videoPath = path.join(__dirname, 'fixtures', 'sample.mp4');
 
     const logoPath = path.join(temp, 'logo.png');
     fs.writeFileSync(logoPath, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
