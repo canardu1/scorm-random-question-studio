@@ -1,6 +1,6 @@
 {
   "name": "scorm-random-question-studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Desktop authoring tool for branded SCORM video courses with randomized quiz checkpoints",
   "main": "src/main.js",
   "scripts": {
