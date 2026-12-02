@@ -79,9 +79,13 @@ async function main() {
       await buildScormPackage(project, version, output);
       assert.ok(fs.statSync(output).size > 1000, 'zip non vuoto');
       const files = unzipList(output);
-      for (const required of ['imsmanifest.xml', 'player.html', 'player.css', 'player.js', 'course-data.js', 'media/lesson-01.mp4', 'theme.css', 'assets/brand-logo.png']) {
+      for (const required of ['imsmanifest.xml', 'player.html', 'player.css', 'player.js', 'course-data.js', 'media/lesson-01.mp4', 'theme.css', 'assets/brand-logo.png', 'RUNTIME-LICENSE.txt']) {
         assert.ok(files.includes(required), `${required} mancante in SCORM ${version}`);
       }
+      for (const runtimeFile of ['player.html', 'player.css', 'player.js', 'theme.css']) {
+        assert.ok(unzipText(output, runtimeFile).includes('LICENSE-output-exception'), `${runtimeFile} deve contenere il riferimento alla Output Exception`);
+      }
+      assert.ok(unzipText(output, 'RUNTIME-LICENSE.txt').includes('terms of your choice'), 'RUNTIME-LICENSE.txt contiene la concessione di licenza per l’output');
       const manifest = unzipText(output, 'imsmanifest.xml');
       assert.ok(manifest.includes('ADL SCORM'));
       assert.ok(manifest.includes(version === '1.2' ? '<schemaversion>1.2</schemaversion>' : '<schemaversion>2004 4th Edition</schemaversion>'));

@@ -1,0 +1,63 @@
+SCORM RANDOM QUESTION STUDIO OUTPUT EXCEPTION
+Version 1.0, 2 December 2025
+
+Copyright (C) 2025 canardu1
+Everyone is permitted to copy and distribute verbatim copies of this
+license document, but changing it is not allowed.
+
+This Output Exception (the "Exception") is an additional permission
+under section 7 of the GNU General Public License, version 3 ("GPLv3").
+It applies to SCORM Random Question Studio (the "Program"). The Program
+itself remains governed by GPLv3.
+
+0. Definitions.
+
+"Generated Output" means a SCORM package or file produced through the
+normal export operation of the Program, including exported SCORM
+manifests, generated theme files, course configuration data, media or
+branding assets supplied by the user, and copies or incorporations of
+runtime files from the Program.
+
+"Runtime Output" means portions of the Program that are copied into or
+incorporated in Generated Output, including player HTML, CSS and
+JavaScript files and generated theme or manifest code.
+
+"User Content" means videos, questions, answers, feedback, descriptions,
+logos, images and other materials supplied by a user of the Program.
+
+1. Grant of Additional Permission.
+
+You have permission to use, copy, modify, publish, distribute,
+sublicense and otherwise convey Generated Output, including Runtime
+Output, under terms of your choice, including proprietary terms, even if
+doing so would otherwise conflict with the terms of GPLv3, provided that:
+
+  a) the Generated Output is produced through the normal export
+     operation of the Program; and
+
+  b) you retain the copyright and license notices embedded in Runtime
+     Output.
+
+2. User Content.
+
+User Content included in Generated Output remains the property of its
+respective owners. The copyright holders of the Program do not claim
+ownership of User Content and do not require User Content to be licensed
+under GPLv3 merely because it is processed by the Program or included in
+Generated Output.
+
+3. Scope of this Exception.
+
+This Exception applies only to Generated Output. It does not apply to
+the source code or executable form of the Program itself, nor to copies,
+modified versions or derivative works of the Program distributed as an
+authoring tool. Those copies, modified versions and derivative works
+remain governed by GPLv3.
+
+4. No Weakening of Copyleft.
+
+The availability of this Exception does not imply any general
+presumption that third-party software or content is unaffected by the
+copyleft requirements of GPLv3. Third-party components included in the
+Program or in Generated Output remain governed by their respective
+licenses.

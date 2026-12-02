@@ -167,6 +167,8 @@ Vimeo videos remain external and require an internet connection while learners u
 
 ## License
 
-[GNU GPL v3](LICENSE)
+The authoring application is licensed under [GNU GPL v3](LICENSE).
+
+Exported SCORM packages are covered by the [Output Exception](LICENSE-output-exception), also included in each package as `RUNTIME-LICENSE.txt`: course authors may distribute generated packages, including the embedded player runtime, under terms of their choice, including proprietary terms. This exception applies only to generated output; the authoring application and derivative works of the authoring application remain GPLv3.
 
 Copyright (c) 2025 canardu1
