@@ -167,4 +167,6 @@ Vimeo videos remain external and require an internet connection while learners u
 
 ## License
 
-[MIT](LICENSE)
+[GNU GPL v3](LICENSE)
+
+Copyright (c) 2025 canardu1

@@ -9,7 +9,7 @@
     "pack": "env -u ELECTRON_RUN_AS_NODE electron-packager . \"SCORM Random Question Studio\" --platform=darwin --arch=arm64 --out=dist --overwrite --prune=true",
     "release:macos": "npm run pack && node scripts/create-release-zip.js"
   },
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "devDependencies": {
     "@electron/packager": "20.3.0",
     "electron": "45.5.0"
