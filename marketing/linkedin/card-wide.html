@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
+:root{--bg:#0b111c;--panel:#111b2a;--ink:#f3f0e7;--muted:#a8b3c5;--teal:#47d4c5;--blue:#2e63e7;--amber:#ffb32c}
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:627px;overflow:hidden;background:var(--bg);font-family:"IBM Plex Sans","Segoe UI",sans-serif}.card{position:relative;width:1200px;height:627px;padding:56px 60px;color:var(--ink);background:radial-gradient(circle at 78% 20%,rgba(46,99,231,.26),transparent 330px),radial-gradient(circle at 52% 105%,rgba(71,212,197,.18),transparent 310px),linear-gradient(135deg,#0b111c 0%,#101827 58%,#0a0f18 100%)}.card:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,black,transparent 78%)}.copy{position:relative;z-index:2;width:535px;padding-top:10px}.tag{display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(71,212,197,.34);border-radius:999px;color:var(--teal);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.tag:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px rgba(71,212,197,.75)}h1{font-family:"Archivo Black",Impact,sans-serif;font-size:63px;line-height:.94;letter-spacing:-.035em;text-transform:uppercase;margin:28px 0 24px}h1 span{color:var(--teal)}p{font-size:21px;line-height:1.45;color:var(--muted);margin:0;max-width:500px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chip{padding:10px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:15px;font-weight:700}.url{margin-top:28px;color:#dbe5f3;font-size:16px;font-weight:700;letter-spacing:.02em}.visual{position:absolute;right:52px;top:76px;width:560px;height:475px;z-index:1}.screen{position:absolute;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.2);box-shadow:0 28px 70px rgba(0,0,0,.48);background:#101827}.screen img{display:block}.main{right:0;top:0;width:535px;height:335px;transform:rotate(1.8deg)}.main img{width:535px;height:335px;object-fit:cover;object-position:left top}.quiz{left:-18px;bottom:2px;width:390px;height:246px;transform:rotate(-2.5deg)}.quiz img{width:900px;height:563px;object-fit:cover;object-position:center center;transform:translate(-255px,-152px)}.timer{position:absolute;right:12px;bottom:28px;width:92px;height:92px;display:grid;place-items:center;border-radius:50%;background:var(--amber);color:#231704;font-family:"Archivo Black",Impact,sans-serif;font-size:29px;box-shadow:0 18px 40px rgba(255,179,44,.24);transform:rotate(5deg)}
+</style>
+<div class="card">
+  <div class="copy">
+    <div class="tag">Open source · macOS · SCORM</div>
+    <h1>Video courses that <span>check attention</span></h1>
+    <p>Create branded SCORM 1.2 and 2004 packages with randomized quiz checkpoints, lesson-level restarts and a player that matches your identity.</p>
+    <div class="chips"><div class="chip">MP4 + Vimeo</div><div class="chip">30-second timer</div><div class="chip">Custom branding</div></div>
+    <div class="url">github.com/canardu1/scorm-random-question-studio</div>
+  </div>
+  <div class="visual">
+    <div class="screen main"><img src="03-branded-player.png" alt=""></div>
+    <div class="screen quiz"><img src="04-random-question.png" alt=""></div>
+    <div class="timer">30s</div>
+  </div>
+</div>
